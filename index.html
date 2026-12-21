@@ -17,7 +17,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1920px;margin:0 auto;padding:0 clamp(20px,4vw,72px)}
+@media(min-width:1500px){body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -39,16 +40,17 @@ a{color:inherit}
 
 <style>
 .hero{background:var(--band);color:#f3efe6;background-image:radial-gradient(120% 140% at 85% 0%,#3a3427 0%,#141412 60%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding-block:44px 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding-block:clamp(40px,5vw,72px) clamp(36px,4vw,60px)}
 .hero small{display:block;color:#c2ab7c;font-size:13px;margin-bottom:10px}
-.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+.hero h1{font-size:clamp(32px,4.2vw,64px);line-height:1.05}
 .hero h1 em{color:#c2ab7c}
 .hero p{margin:12px 0 0;color:#cfc9bc;font-size:15px}
 .hero p b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
 .stats{display:flex;gap:0;flex-wrap:wrap}
 .stats div{padding:4px 20px;border-left:1px solid #3d392f;text-align:left}
 .stats div:first-child{border-left:0;padding-left:0}
-.stats strong{display:block;font:400 30px/1.1 "Libre Baskerville",serif;color:#fff}
+.stats strong{display:block;font:400 clamp(28px,2.4vw,40px)/1.1 "Libre Baskerville",serif;color:#fff}
+.stats div{padding-inline:clamp(14px,1.6vw,28px)}
 .stats span{font-size:12px;color:#a8a092}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stats div{padding:4px 14px}}
 </style>
@@ -73,7 +75,7 @@ a{color:inherit}
 .search kbd{position:absolute;right:12px;top:13px;font:12px Montserrat;border:1px solid var(--line);padding:1px 7px;color:var(--mute);border-radius:2px}
 .btn{height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:2px;white-space:nowrap}
 .btn.ghost{background:transparent;color:var(--ink)}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-bottom:48px}
+.layout{display:grid;grid-template-columns:clamp(220px,15vw,280px) minmax(0,1fr);gap:clamp(24px,3vw,48px);padding-bottom:56px}
 .side h2{font:600 12px Montserrat;color:var(--mute);margin:4px 0 10px}
 .side nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:16px}
 .side button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;background:none;padding:10px 12px;min-height:44px;border-radius:2px;font-size:14px}
@@ -126,10 +128,10 @@ a{color:inherit}
 .sec h2 em{font-style:italic}
 .sec hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}
 .sec>header span{font-size:12px;color:var(--mute);white-space:nowrap}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:clamp(14px,1.2vw,20px)}
 .card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .15s}
 .card:hover{border-color:var(--gold)}
-.card a.body{display:flex;gap:12px;padding:16px;text-decoration:none;flex:1}
+.card a.body{display:flex;gap:14px;padding:clamp(16px,1.3vw,22px);text-decoration:none;flex:1}
 .ic{flex:none;width:38px;height:38px;display:grid;place-items:center;background:var(--soft);color:var(--gold);font:700 15px "Libre Baskerville",serif}
 .card h3{font:600 15px/1.35 Montserrat,sans-serif}
 .card p{margin:3px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
