@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omar Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3ee,#121210);--card:light-dark(#ffffff,#1c1b18);--ink:light-dark(#141412,#eeebe4);--mute:light-dark(#6f6c64,#a29e94);--line:light-dark(#e4e0d6,#2e2c27);--gold:light-dark(#9a8358,#c2ab7c);--band:#141412;--soft:light-dark(#efeadf,#24221d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;margin:0}
+em{color:var(--gold)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:light-dark(#fff,#0c0c0b);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
+.mark{text-decoration:none;text-align:center;line-height:1}
+.mark b{display:block;font:700 26px/1 "Libre Baskerville",Georgia,serif;letter-spacing:.22em;margin-right:-.22em}
+.mark span{display:block;font:600 10px/1 Montserrat,sans-serif;letter-spacing:.4em;margin-top:6px;margin-right:-.4em}
+.who{font-size:13px;color:var(--mute);text-align:right}
+.who strong{display:block;color:var(--ink);font-weight:600}
+</style>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#" aria-label="Keturah PMC"><b>KETURΛH</b><span>PMC</span></a>
+  <div class="who"><strong>Omar Itani</strong>Program Manager – Keturah PMC</div>
+</div></header>
+
+<style>
+.hero{background:var(--band);color:#f3efe6;background-image:radial-gradient(120% 140% at 85% 0%,#3a3427 0%,#141412 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:end;padding-block:44px 40px}
+.hero small{display:block;color:#c2ab7c;font-size:13px;margin-bottom:10px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+.hero h1 em{color:#c2ab7c}
+.hero p{margin:12px 0 0;color:#cfc9bc;font-size:15px}
+.hero p b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:0;flex-wrap:wrap}
+.stats div{padding:4px 20px;border-left:1px solid #3d392f;text-align:left}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font:400 30px/1.1 "Libre Baskerville",serif;color:#fff}
+.stats span{font-size:12px;color:#a8a092}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stats div{padding:4px 14px}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <small>Keturah Reserve · Project Management Consultancy</small>
+    <h1 id="greet">Good day, <em>Omar</em></h1>
+    <p id="when"></p>
+  </div>
+  <div class="stats">
+    <div><strong id="sApps">–</strong><span>Apps</span></div>
+    <div><strong id="sPin">–</strong><span>Pinned</span></div>
+    <div><strong id="sCat">–</strong><span>Categories</span></div>
+    <div><strong id="sLast">–</strong><span>Last change</span></div>
+  </div>
+</div></section>
+
+<style>
+.bar{display:flex;gap:12px;margin:24px 0 20px}
+.search{flex:1;position:relative}
+.search input{width:100%;height:48px;border:1px solid var(--line);background:var(--card);padding:0 44px 0 16px;font-size:16px;border-radius:2px}
+.search kbd{position:absolute;right:12px;top:13px;font:12px Montserrat;border:1px solid var(--line);padding:1px 7px;color:var(--mute);border-radius:2px}
+.btn{height:48px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;letter-spacing:.06em;border-radius:2px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-bottom:48px}
+.side h2{font:600 12px Montserrat;color:var(--mute);margin:4px 0 10px}
+.side nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:16px}
+.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;background:none;padding:10px 12px;min-height:44px;border-radius:2px;font-size:14px}
+.side button[aria-current=true]{background:var(--card);box-shadow:inset 2px 0 0 var(--gold);font-weight:600}
+.side button span:last-child{color:var(--mute);font-size:12px}
+.side p{font-size:12px;color:var(--mute);margin:16px 12px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.side nav{flex-direction:row;overflow-x:auto;position:static}.side button{flex:none}.side p,.side h2{display:none}}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <label class="search"><input id="q" type="search" placeholder="Search apps, categories or links" aria-label="Search apps"><kbd>/</kbd></label>
+    <button class="btn" id="addBtn">+ Add app</button>
+  </div>
+
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--gold);padding:22px;margin-bottom:24px}
+.form h3{font-size:20px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .full{grid-column:1/-1}
+.form label{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.form input[type=text],.form input[type=url],.form textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--bg);padding:11px 12px;font-size:16px;border-radius:2px}
+.form textarea{min-height:64px;resize:vertical}
+.chk{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-weight:500!important;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--gold)}
+.acts{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.acts .btn{height:44px}
+.err{color:#b3261e;font-size:13px;margin:8px 0 0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+  <form class="form" id="form" hidden>
+    <h3 id="fTitle">Add app</h3>
+    <div class="grid">
+      <label>App name<input type="text" id="fName" required maxlength="80"></label>
+      <label>Category<input type="text" id="fCat" list="cats" required maxlength="60"><datalist id="cats"></datalist></label>
+      <label class="full">Link (URL)<input type="url" id="fUrl" required placeholder="https://"></label>
+      <label class="full">Short description (optional)<textarea id="fDesc" maxlength="160" placeholder="What it's for"></textarea></label>
+      <label class="chk full"><input type="checkbox" id="fPin">Pin to Quick launch</label>
+    </div>
+    <p class="err" id="fErr" hidden></p>
+    <div class="acts"><button class="btn" type="submit" id="fSave">Save</button><button class="btn ghost" type="button" id="fCancel">Cancel</button></div>
+  </form>
+
+  <div class="layout">
+    <aside class="side"><h2>Categories</h2><nav id="nav"></nav><p>Links open in a new tab. Changes save to the sheet straight away and show on every device.</p></aside>
+
+<style>
+.sec{margin-bottom:34px}
+.sec>header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sec h2{font-size:22px;white-space:nowrap}
+.sec h2 em{font-style:italic}
+.sec hr{flex:1;border:0;border-top:1px solid var(--line);margin:0}
+.sec>header span{font-size:12px;color:var(--mute);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:var(--gold)}
+.card a.body{display:flex;gap:12px;padding:16px;text-decoration:none;flex:1}
+.ic{flex:none;width:38px;height:38px;display:grid;place-items:center;background:var(--soft);color:var(--gold);font:700 15px "Libre Baskerville",serif}
+.card h3{font:600 15px/1.35 Montserrat,sans-serif}
+.card p{margin:3px 0 0;font-size:13px;color:var(--mute);line-height:1.45}
+.card .u{font:12px ui-monospace,Menlo,monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.card .d{font-size:12px;color:var(--mute)}
+.card footer{display:flex;align-items:center;border-top:1px solid var(--line);padding:0 6px}
+.card footer button{border:0;background:none;font-size:12px;color:var(--mute);min-height:40px;padding:0 9px}
+.card footer button:hover{color:var(--ink)}
+.card footer .on{color:var(--gold);font-weight:600}
+.card footer .sp{flex:1}
+.card .confirm{display:flex;align-items:center;gap:6px;padding:6px 10px;border-top:1px solid var(--line);font-size:12px;background:var(--soft)}
+.card .confirm b{flex:1;font-weight:600}
+.card .confirm button{border:1px solid var(--line);background:var(--card);min-height:34px;padding:0 10px;font-size:12px}
+.card .confirm .del{background:#8c2a20;color:#fff;border-color:#8c2a20}
+.state{padding:40px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:13px;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+    <div id="list"><div class="state" id="loading">Loading Omar's workspace…</div></div>
+  </div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(--mute)}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot i{font-family:"Libre Baskerville",serif}
+</style>
+<footer class="foot"><div class="wrap"><span>Omar Workspace · Keturah PMC</span><i>Transformational Living By Design.</i></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TZ='Asia/Dubai';
+const SCRIPT_URL=(window.OMAR_WS_SCRIPT_URL||'').trim();
+let apps=[],cat='all',q='',editing=null,confirmId=null,loaded=false;
+
+function clock(){
+  const d=new Date();
+  const h=+new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:TZ}).format(d);
+  const part=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('greet').innerHTML=part+', <em>Omar</em>';
+  const day=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:TZ}).format(d);
+  const t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:TZ}).format(d);
+  $('when').innerHTML=esc(day)+' &nbsp;<b>'+esc(t)+'</b>&nbsp; Dubai';
+}
+clock();setInterval(clock,30000);
+
+const fmtD=ms=>{
+  if(!ms)return '';
+  const days=Math.floor((Date.now()-ms)/864e5);
+  if(days<1)return 'today';if(days===1)return 'yesterday';if(days<7)return days+' days ago';
+  return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:TZ}).format(new Date(ms));
+};
+const host=u=>{try{const x=new URL(u);return x.host+(x.pathname.length>1?x.pathname:'')}catch(e){return u}};
+const safe=u=>/^https:\/\//i.test(u||'')?u:'#';
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)};
+
+function cats(){const m=new Map();apps.forEach(a=>m.set(a.cat,(m.get(a.cat)||0)+1));return [...m].sort((a,b)=>a[0].localeCompare(b[0]))}
+
+function card(a){
+  const ini=(a.name||'?').trim().charAt(0).toUpperCase();
+  const conf=confirmId===a.id?`<div class="confirm"><b>Delete this app?</b><button data-act="no" data-id="${esc(a.id)}">Keep</button><button class="del" data-act="yes" data-id="${esc(a.id)}">Delete</button></div>`:'';
+  return `<article class="card">
+    <a class="body" href="${esc(safe(a.url))}" target="_blank" rel="noopener">
+      <span class="ic" aria-hidden="true">${esc(ini)}</span>
+      <div><h3>${esc(a.name)}</h3>${a.desc?`<p>${esc(a.desc)}</p>`:''}<div class="u">${esc(host(a.url))}</div><div class="d">${a.updated?'Updated '+esc(fmtD(a.updated)):''}</div></div>
+    </a>
+    <footer>
+      <button data-act="pin" data-id="${esc(a.id)}" class="${a.pinned?'on':''}" aria-pressed="${!!a.pinned}">${a.pinned?'★ Pinned':'☆ Pin'}</button>
+      <button data-act="copy" data-id="${esc(a.id)}">Copy link</button><span class="sp"></span>
+      <button data-act="edit" data-id="${esc(a.id)}">Edit</button>
+      <button data-act="ask" data-id="${esc(a.id)}" aria-label="Delete ${esc(a.name)}">Delete</button>
+    </footer>${conf}
+  </article>`;
+}
+function section(title,list,italic){
+  if(!list.length)return '';
+  return `<section class="sec"><header><h2>${italic?'<em>'+esc(title)+'</em>':esc(title)}</h2><hr><span>${list.length} app${list.length>1?'s':''}</span></header><div class="cards">${list.map(card).join('')}</div></section>`;
+}
+
+function render(){
+  const cs=cats();
+  $('sApps').textContent=apps.length;
+  $('sPin').textContent=apps.filter(a=>a.pinned).length;
+  $('sCat').textContent=cs.length;
+  const last=Math.max(0,...apps.map(a=>a.updated||0));
+  $('sLast').textContent=last?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:TZ}).format(new Date(last)):'–';
+  $('cats').innerHTML=cs.map(([c])=>`<option value="${esc(c)}">`).join('');
+  if(cat!=='all'&&!cs.some(([c])=>c===cat))cat='all';
+  $('nav').innerHTML=`<button data-cat="all" aria-current="${cat==='all'}"><span>All apps</span><span>${apps.length}</span></button>`+cs.map(([c,n])=>`<button data-cat="${esc(c)}" aria-current="${cat===c}"><span>${esc(c)}</span><span>${n}</span></button>`).join('');
+  if(!loaded)return;
+  const t=q.trim().toLowerCase();
+  let list=apps.filter(a=>(cat==='all'||a.cat===cat)&&(!t||[a.name,a.cat,a.url,a.desc].join(' ').toLowerCase().includes(t)));
+  list.sort((a,b)=>a.name.localeCompare(b.name));
+  let html='';
+  if(!apps.length)html='<div class="state">No apps yet. Use <b>+ Add app</b> to add the first one.</div>';
+  else if(!list.length)html='<div class="state">Nothing matches “'+esc(q)+'”.</div>';
+  else{
+    if(cat==='all'&&!t)html+=section('Quick launch',list.filter(a=>a.pinned),true);
+    const groups=[...new Set(list.map(a=>a.cat))].sort();
+    html+=groups.map(g=>section(g,list.filter(a=>a.cat===g))).join('');
+  }
+  $('list').innerHTML=html;
+}
+
+function openForm(a){
+  editing=a?a.id:null;
+  $('fTitle').textContent=a?'Edit app':'Add app';
+  $('fName').value=a?.name||'';$('fCat').value=a?.cat||(cat!=='all'?cat:'');
+  $('fUrl').value=a?.url||'';$('fDesc').value=a?.desc||'';$('fPin').checked=!!a?.pinned;
+  $('fErr').hidden=true;$('form').hidden=false;$('fName').focus();
+  $('form').scrollIntoView({block:'nearest'});
+}
+function closeForm(){$('form').hidden=true;editing=null}
+
+async function api(body){
+  const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'Save failed');return j;
+}
+async function save(a){
+  if(!SCRIPT_URL){toast('Saving is not set up yet');return false}
+  try{await api({action:'save',app:a});return true}
+  catch(e){toast('Could not save – '+(e.message||'try again'));return false}
+}
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const url=$('fUrl').value.trim();
+  if(!/^https:\/\//i.test(url)){$('fErr').textContent='Use a full link starting with https://';$('fErr').hidden=false;return}
+  const prev=apps.find(x=>x.id===editing);
+  const a={id:editing||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),name:$('fName').value.trim(),cat:$('fCat').value.trim(),url,desc:$('fDesc').value.trim(),pinned:$('fPin').checked,updated:Date.now()};
+  $('fSave').disabled=true;
+  if(await save(a)){if(!prev)apps.push(a);else Object.assign(prev,a);closeForm();render();toast(prev?'Changes saved':'App added')}
+  $('fSave').disabled=false;
+});
+$('fCancel').onclick=closeForm;
+$('addBtn').onclick=()=>openForm(null);
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+addEventListener('keydown',e=>{
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus()}
+  if(e.key==='Escape'&&!$('form').hidden)closeForm();
+});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.cat;render()});
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=apps.find(x=>x.id===b.dataset.id);if(!a)return;
+  const act=b.dataset.act;
+  if(act==='copy'){try{await navigator.clipboard.writeText(a.url);toast('Link copied')}catch(err){toast(a.url)}}
+  else if(act==='edit')openForm(a);
+  else if(act==='pin'){const n={...a,pinned:!a.pinned,updated:Date.now()};if(await save(n)){Object.assign(a,n);render()}}
+  else if(act==='ask'){confirmId=a.id;render()}
+  else if(act==='no'){confirmId=null;render()}
+  else if(act==='yes'){try{await api({action:'delete',id:a.id});apps=apps.filter(x=>x.id!==a.id);confirmId=null;render();toast('App deleted')}catch(err){toast('Could not delete')}}
+});
+
+async function load(){
+  try{
+    const r=await fetch(SCRIPT_URL+'?t='+Date.now());const j=await r.json();
+    if(!j.ok)throw new Error(j.error);
+    apps=j.apps.map(a=>({...a,pinned:a.pinned===true||a.pinned==='TRUE'||a.pinned==='true',updated:+a.updated||0}));
+    loaded=true;clearTimeout(timer);render();
+  }catch(e){clearTimeout(timer);if(!loaded)$('list').innerHTML='<div class="state">Could not load the workspace. Refresh to try again.</div>'}
+}
+const timer=setTimeout(()=>{if(!loaded)$('list').innerHTML='<div class="state">Still loading… If this stays, refresh the page.</div>'},15000);
+render();
+if(!SCRIPT_URL){clearTimeout(timer);$('list').innerHTML='<div class="state">Saving is not connected yet. Add the Google Apps Script web app link to <b>config.js</b>.</div>'}
+else{load();addEventListener('focus',()=>{if($('form').hidden&&!confirmId)load()})}
+}
+</script>
+</body>
+</html>
